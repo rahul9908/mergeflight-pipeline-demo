@@ -10,9 +10,10 @@
 <div class="panel"><div class="title">Latest runs</div><table><thead><tr><th>Pipeline</th><th>Status</th><th>Last run</th></tr></thead><tbody id="runs"></tbody></table><div class="foot">Demo data · scheduled pipeline runs</div></div></main>
 <script>
 const jobs=[{name:"Orders ingestion",status:"Healthy",time:"09:00 UTC"},{name:"Customer events",status:"Healthy",time:"09:02 UTC"},{name:"Revenue aggregation",status:"Failed",time:"09:03 UTC"},{name:"Inventory sync",status:"Healthy",time:"09:04 UTC"}];
-const visibleJobs=jobs;
+const visibleJobs=jobs.filter(j=>j.status==="Healthy");
 document.querySelector("#total").textContent=visibleJobs.length;
 document.querySelector("#healthy").textContent=visibleJobs.filter(j=>j.status==="Healthy").length;
 document.querySelector("#failed").textContent=visibleJobs.filter(j=>j.status==="Failed").length;
 document.querySelector("#runs").innerHTML=visibleJobs.map(j=>'<tr><td>'+j.name+'</td><td><span class="pill '+j.status.toLowerCase()+'">'+j.status+'</span></td><td>'+j.time+'</td></tr>').join("");
 </script></body></html>
+
