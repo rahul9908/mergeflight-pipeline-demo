@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Streamline | Pipeline health</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#1c293b;font:16px system-ui,Arial,sans-serif}.bar{background:#13243b;color:#fff;padding:22px 36px;font-size:21px;font-weight:750}.bar span{color:#96b8d7;font-weight:400;margin-left:26px;font-size:14px}.wrap{max-width:1100px;margin:auto;padding:30px 36px}h1{margin:0 0 7px;font-size:32px;letter-spacing:-1px}p{color:#66788b;margin:0 0 24px}.cards{display:flex;gap:15px;margin:0 0 21px}.card{background:white;border:1px solid #dce3ed;border-radius:9px;padding:17px 20px;flex:1}.card small{color:#66788b;font-size:14px}.card strong{display:block;font-size:32px;margin-top:6px}.good{color:#137c56}.bad{color:#ba3547}.panel{background:#fff;border:1px solid #dce3ed;border-radius:9px;overflow:hidden}.title{font-weight:700;padding:19px 20px;border-bottom:1px solid #e5e9ef}table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:15px 20px;border-bottom:1px solid #edf0f5;font-size:14px}th{color:#66788b;font-size:12px;background:#f9fafc}td:first-child{font-weight:600}.pill{padding:5px 10px;border-radius:6px;font-weight:700}.healthy{background:#e3f5eb;color:#137c56}.failed{background:#fce6e9;color:#af2f40}.foot{padding:16px 20px;color:#738195;font-size:13px}
+</style></head><body>
+<div class="bar">streamline <span>Data operations / Production</span></div>
+<main class="wrap"><h1>Pipeline health</h1><p>Today's scheduled data jobs</p>
+<div class="cards"><div class="card"><small>Pipelines</small><strong id="total"></strong></div><div class="card"><small>Healthy</small><strong id="healthy" class="good"></strong></div><div class="card"><small>Failed</small><strong id="failed" class="bad"></strong></div></div>
+<div class="panel"><div class="title">Latest runs</div><table><thead><tr><th>Pipeline</th><th>Status</th><th>Last run</th></tr></thead><tbody id="runs"></tbody></table><div class="foot">Demo data · scheduled pipeline runs</div></div></main>
+<script>
+const jobs=[{name:"Orders ingestion",status:"Healthy",time:"09:00 UTC"},{name:"Customer events",status:"Healthy",time:"09:02 UTC"},{name:"Revenue aggregation",status:"Failed",time:"09:03 UTC"},{name:"Inventory sync",status:"Healthy",time:"09:04 UTC"}];
+const visibleJobs=jobs;
+document.querySelector("#total").textContent=visibleJobs.length;
+document.querySelector("#healthy").textContent=visibleJobs.filter(j=>j.status==="Healthy").length;
+document.querySelector("#failed").textContent=visibleJobs.filter(j=>j.status==="Failed").length;
+document.querySelector("#runs").innerHTML=visibleJobs.map(j=>'<tr><td>'+j.name+'</td><td><span class="pill '+j.status.toLowerCase()+'">'+j.status+'</span></td><td>'+j.time+'</td></tr>').join("");
+</script></body></html>
